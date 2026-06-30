@@ -1,0 +1,673 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--测试机-->
+  <!--TestAerocraft-->
+  <ThingDef ParentName="MYDE_AerocraftFramework_XmlParent">
+    <defName>MYDE_AF_TestAerocraft</defName>
+    <label>测试机·TestAerocraft</label>
+    <description>测试机·TestAerocraft</description>
+    <thingClass>MYDE_AerocraftFramework.Building_Aerocraft_AsBaseThing</thingClass>
+    <uiIconPath>AerocraftFramework/RotorCraft_SinglePropeller/UI</uiIconPath>
+    <graphicData>
+      <texPath>AerocraftFramework/RotorCraft_SinglePropeller/UI</texPath>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>2000</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>8</Mass>
+      <Beauty>5</Beauty>
+      <!--这个是精准度-->
+      <!--This is accuracy-->
+      <ShootingAccuracyTurret>0.95</ShootingAccuracyTurret>
+    </statBases>
+    <!--<stuffCategories><li>Metallic</li></stuffCategories>-->
+    <!--<costStuffCount>30</costStuffCount>-->
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+    <minifiedDef>MYDE_AerocraftFramework_MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>MYDE_AerocraftFramework_Root</li>
+    </thingCategories>
+    <researchPrerequisites>
+      <li>GunTurrets</li>
+    </researchPrerequisites>
+    <designationCategory>MYDE_AerocraftFramework_DesignationCategory</designationCategory>
+    <size>(3,3)</size>
+    <inspectorTabs>
+      <!--这个是原版用来显示装载物资的标签-->
+      <!--This is the label used by the Core to display the loaded items-->
+      <li>ITab_ContentsTransporter</li>
+    </inspectorTabs>
+    <comps>
+      <!--（Mod作者用）快速获取Range以及Angle-->
+      <!--（For Moder）Quickly obtain Range and Angle-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_Test_Get_AngleAndRange"></li>
+      <!--原版燃料-->
+      <!--Core FuelComp-->
+      <li Class="CompProperties_Refuelable">
+        <outOfFuelMessage>Needs Fuel</outOfFuelMessage>
+        <fuelFilter>
+          <thingDefs>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <fuelCapacity>300</fuelCapacity>
+        <fuelMultiplier>1</fuelMultiplier>
+        <initialFuelPercent>1</initialFuelPercent>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <showFuelGizmo>true</showFuelGizmo>
+        <minimumFueledThreshold>1</minimumFueledThreshold>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <targetFuelLevelConfigurable>true</targetFuelLevelConfigurable>
+        <initialConfigurableTargetFuelLevel>300</initialConfigurableTargetFuelLevel>
+      </li>
+      <!--原版电池+显示蓄电量-->
+      <!--Core BatteryComp+Show Stored Energy-->
+      <li Class="CompProperties_Battery">
+        <storedEnergyMax>300</storedEnergyMax>
+        <efficiency>1</efficiency>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <!--这个必须为False，否则会出现一些问题-->
+        <!--This must be false, otherwise some problems may occur-->
+        <transmitsPower>False</transmitsPower>
+      </li>
+      <li Class="MYDE_AerocraftFramework.CompProperties_ShowStoredEnergyGizmos"></li>
+      <!--本体的渲染+阴影-->
+      <!--Draw Base and Shadow of Base-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_Base_Thing">
+        <!--是否渲染-->
+        <!--Whether to Draw-->
+        <If_Draw_Base>True</If_Draw_Base>
+        <!--飞行的大小变化2=飞行到最高点时大小为1+2 = 3-->
+        <!--The size change of the flight is 2=when flying to the highest point, the size is 1+2=3-->
+        <Draw_ScaleIncreaseFactor_WhenFlying>2</Draw_ScaleIncreaseFactor_WhenFlying>
+        <!--本体的图片路径-->
+        <!--TexturePath of Base-->
+        <Draw_Base_TexturePath>AerocraftFramework/RotorCraft_SinglePropeller/Base</Draw_Base_TexturePath>
+        <!--本体的大小-->
+        <!--Scale of Base-->
+        <Draw_Base_Scale>1</Draw_Base_Scale>
+        <!--本体的图层高度-->
+        <!--Extra AltitudeLayer Num of Base-->
+        <Draw_Base_ExtraAltitudeLayerNum>0.4</Draw_Base_ExtraAltitudeLayerNum>
+        <!--是否制作“所有”阴影-->
+        <!--Whether to Draw "All" Shadow-->
+        <If_NeedDrawAllShadow>True</If_NeedDrawAllShadow>
+        <!--是否制作本体阴影-->
+        <!--Whether to Draw Shadow of Base-->
+        <If_DrawShadow_Base>true</If_DrawShadow_Base>
+        <!--本体阴影大小-->
+        <!--Scale of Shadow of Base-->
+        <Draw_Shadow_Base_Scale>0.75</Draw_Shadow_Base_Scale>
+        <!--阴影的全局长度乘数（0.2指的是全部阴影长度计算完之后，再乘一个0.2获得最终的阴影长度）-->
+        <!--The global length multiplier of shadows (0.2 refers to the final shadow length obtained by multiplying all shadow lengths by 0.2)-->
+        <Draw_Shadow_Base_HeightFactor_All>0.2</Draw_Shadow_Base_HeightFactor_All>
+        <!--阴影高度乘数（3 = 飞行到最高点时阴影距离本体长度为3*基础长度）-->
+        <!--Shadow height Factor (3=Shadow distance from the Base length when flying to the highest point is 3 * Base length)-->
+        <Draw_Shadow_Base_HeightFactor>3</Draw_Shadow_Base_HeightFactor>
+        <!--阴影图层高度-->
+        <!--Extra AltitudeLayer Num of Shadow of Base-->
+        <Draw_Shadow_Base_ExtraAltitudeLayerNum>-0.5</Draw_Shadow_Base_ExtraAltitudeLayerNum>
+        <!--阴影透明度-->
+        <!--Transparency of Shadow of Base-->
+        <Draw_Shadow_Base_Transparency>0.5</Draw_Shadow_Base_Transparency>
+      </li>
+      <!--主武器渲染+阴影-->
+      <!--Draw Weapon and Shadow of Weapon-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_Base_Weapon">
+        <!--默认枪械-->
+        <!--Default Weapon def-->
+        <WeaponDef>MYDE_AF_UniversalWeapon_BaseGun</WeaponDef>
+        <!--是否渲染-->
+        <!--Whether to Draw-->
+        <If_Draw_Gun>True</If_Draw_Gun>
+        <!--枪的大小-->
+        <!--Scale of Weapon-->
+        <Draw_Gun_Scale>1</Draw_Gun_Scale>
+        <!--枪的图层高度-->
+        <!--Extra AltitudeLayer Num of Weapon-->
+        <Draw_Gun_ExtraAltitudeLayerNum>0.3</Draw_Gun_ExtraAltitudeLayerNum>
+        <!--是否制作枪械阴影-->
+        <!--Whether to Draw Shadow of Weapon-->
+        <If_DrawShadow_Gun>true</If_DrawShadow_Gun>
+        <!--枪械阴影大小-->
+        <!--Scale of Shadow of Weapon-->
+        <Draw_Shadow_Gun_Scale>0.75</Draw_Shadow_Gun_Scale>
+        <!--枪械阴影图层高度-->
+        <!--Extra AltitudeLayer Num of Shadow of Weapon-->
+        <Draw_Shadow_Gun_ExtraAltitudeLayerNum>-0.6</Draw_Shadow_Gun_ExtraAltitudeLayerNum>
+        <!--枪械阴影透明度-->
+        <!--Transparency of Shadow of Weapon-->
+        <Draw_Shadow_Gun_Transparency>0.5</Draw_Shadow_Gun_Transparency>
+      </li>
+      <!--移动方式-->
+      <!--Move of Hover-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_MoveToTargetAndHover">
+        <!--碰撞检测的最大移动距离-->
+        <!--Max move distance when collide-->
+        <Check_CollideMoveRangeMax>10</Check_CollideMoveRangeMax>
+        <!--起飞需要的预热时间-->
+        <!--Tick of Warm up -->
+        <Move_WarmUpTickMax>60</Move_WarmUpTickMax>
+        <!--是否需要转向，False则省略飞行器转向过程-->
+        <!--Whether to Turning ,If false, omit the aircraft turning process-->
+        <If_NeedTurnWhenMoving>True</If_NeedTurnWhenMoving>
+        <!--是否是滑跃起飞-->
+        <!--Whether to Gliding when Take Off-->
+        <If_NeedGlidingWhenTakeOff>False</If_NeedGlidingWhenTakeOff>
+        <!--滑跃起飞的长度-->
+        <!--Range of Gliding when Take Off-->
+        <Gliding_Range>20</Gliding_Range>
+        <!--滑跃起飞所需的时间（如果是固定翼机，则起飞预热应比较小）-->
+        <!--The time required for takeoff with a glide jump (if it is a fixed wing aerocraft, the takeoff preheating should be relatively small)-->
+        <GlidingTakeOffOrDownTickMax>60</GlidingTakeOffOrDownTickMax>
+        <!--最大移动速度+转向时的移动速度-->
+        <!--Max Speed + Speed of turning-->
+        <MoveSpeed_Max>0.15</MoveSpeed_Max>
+        <MoveSpeed_Turning>0.08</MoveSpeed_Turning>
+        <!--默认盘旋设置 True为开 False为关-->
+        <!--Default Hover，True is on ，False is off-->
+        <Default_HoverSet>True</Default_HoverSet>
+        <!--是否显示盘旋图标（如果为False，则不显示盘旋图标，无法控制是否盘旋）-->
+        <!--Whether to show Gizmos of Hover(If false, the hover gizmos will not be displayed, and it is not possible to control whether to hover)-->
+        <If_ShowHover_Icon>True</If_ShowHover_Icon>
+        <!--盘旋的开关文字+介绍-->
+        <!--Label or Description of Hover-->
+        <Hover_Icon_On_Label>Hover：On</Hover_Icon_On_Label>
+        <Hover_Icon_Off_Label>Hover：Off</Hover_Icon_Off_Label>
+        <Hover_Icon_Description>Description of Hover</Hover_Icon_Description>
+        <!--盘旋的贴图路径-->
+        <!--TexturePath of Hover gizmos-->
+        <Hover_Icon_On_IconPath>AerocraftFramework/Icon/Hover</Hover_Icon_On_IconPath>
+        <Hover_Icon_Off_IconPath>AerocraftFramework/Icon/False</Hover_Icon_Off_IconPath>
+        <!--起飞降落的开关文字+介绍-->
+        <!--Label or Description of Take off and Landing-->
+        <TakeOffAndLanding_Icon_On_Label>Take Off</TakeOffAndLanding_Icon_On_Label>
+        <TakeOffAndLanding_Icon_Off_Label>Landing</TakeOffAndLanding_Icon_Off_Label>
+        <TakeOffAndLanding_Icon_Description>Whether to Take off and Landing</TakeOffAndLanding_Icon_Description>
+        <!--起飞降落的贴图路径-->
+        <!--TexturePath of Take off and Landing gizmos-->
+        <TakeOffAndLanding_Icon_On_IconPath>AerocraftFramework/Icon/Up</TakeOffAndLanding_Icon_On_IconPath>
+        <TakeOffAndLanding_Icon_Off_IconPath>AerocraftFramework/Icon/Down</TakeOffAndLanding_Icon_Off_IconPath>
+        <!--盘旋的角速度+转向速度-->
+        <!--Palstance of Hover and Turning-->
+        <AngleChangePerTick_Hover>1</AngleChangePerTick_Hover>
+        <AngleChangePerTick_Turning>2</AngleChangePerTick_Turning>
+        <!--是否开启折跃-->
+        <!--Whether to Wrap-->
+        <!--<If_CanWrap>True</If_CanWrap>-->
+        <!--折跃起点特效+折跃终点特效-->
+        <!--Effect of Wrap-->
+        <!--<Wrap_Effecter_Start>Skip_ExitNoDelay</Wrap_Effecter_Start>-->
+        <!--<Wrap_Effecter_End>Skip_ExitNoDelay</Wrap_Effecter_End>-->
+        <!--每Tick消耗燃料量 1 = 60燃料/秒 0.015 = 0.9燃料/秒-->
+        <!--Fuel consumption per tick，1=60 fuel/s 0.015=0.9 fuel/s-->
+        <FuelConsumePerTick>0.015</FuelConsumePerTick>
+      </li>
+      <!--摧毁自爆-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_DoExplosion_BySomeWays">
+        <!--被摧毁时是否自爆-->
+        <!--Whether to Do explosion when Destroy-->
+        <If_DoExplosion_WhenDestroy>True</If_DoExplosion_WhenDestroy>
+        <!--是否可以手动引爆-->
+        <!--Whether to Do explosion manually-->
+        <If_ForceDoExplosion_Mannable>True</If_ForceDoExplosion_Mannable>
+        <!--手动引爆文字+图标路径-->
+        <!--Label and Description of Do explosion manually-->
+        <ForceDoExplosion_Label>Self-destruction</ForceDoExplosion_Label>
+        <ForceDoExplosion_Description>Self-destruction</ForceDoExplosion_Description>
+        <ForceDoExplosion_IconPath>AerocraftFramework/Icon/True</ForceDoExplosion_IconPath>
+        <!--生命值归0的时候是否沿路径坠毁后自爆+坠毁距离-->
+        <!--When the Hitpoint value returns to 0, will it self explode and crash distance after crashing along the path-->
+        <If_Drop_WhenHitpointZero>True</If_Drop_WhenHitpointZero>
+        <Drop_Range>20</Drop_Range>
+        <!--是否使用倒计时自爆-->
+        <!--Whether to use count down-->
+        <If_CountDownToExplosion>False</If_CountDownToExplosion>
+        <!--是否显示倒计时+爆炸倒计时-->
+        <!--Display countdown+ Tick of explosion countdown-->
+        <If_ShowCountDownToExplosionTick>True</If_ShowCountDownToExplosionTick>
+        <ExplosionCountDown_TickMax>600</ExplosionCountDown_TickMax>
+        <!--爆炸倒计时文字-->
+        <!--Label of countdown-->
+        <ShowCountDownToExplosion_Label>Countdown</ShowCountDownToExplosion_Label>
+        <!--爆炸倒计时呼吸灯的大小改变速度·60指60Tick从0到达最大、60Tick从最大缩小到最小-->
+        <!--The size change speed of the explosion countdown breathing light · 60 refers to 60Tick from 0 to maximum, 60Tick from maximum to minimum-->
+        <DrawExplosion_ChangeTickMax>60</DrawExplosion_ChangeTickMax>
+        <!--自爆呼吸灯大小-->
+        <!--Size of self-explosive breathing light-->
+        <DrawExplosion_Scale>1</DrawExplosion_Scale>
+        <!--剩余多少时间显示自爆呼吸灯+自爆呼吸灯变红的剩余时间-->
+        <!--How much time is left to display the remaining time for the self exploding breathing light+self exploding breathing light to turn red-->
+        <DrawExplosion_BeginTick>600</DrawExplosion_BeginTick>
+        <DrawExplosion_RedTick>300</DrawExplosion_RedTick>
+        <!--这个是伤害，写多少就造成多少伤害，不是CompProperties_Explosive的乘数，其他的所有字段都跟原版的CompProperties_Explosive相同-->
+        <!--This is damage, cause as much damage as you write, not CompProperties_ Explorative multiplier, all other fields are the same as the original CompProperties_ Explorative is the same-->
+        <damageAmountBase>20</damageAmountBase>
+        <explosiveRadius>3.9</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+      </li>
+      <!--装饰物·底座（说明书在这）-->
+      <!--Decoration · Base (The instruction manual is here)-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_BaseDraw_DecorationAndShadow">
+        <!--是否在飞行中显示-->
+        <!--Is it displayed during flight-->
+        <If_DrawWhenFlying>False</If_DrawWhenFlying>
+        <!--这个是是否跟随本体放大缩小-->
+        <!--Does this follow the enlargement and reduction of the Aerocraft-->
+        <If_ChangeScaleWithBaseThing>False</If_ChangeScaleWithBaseThing>
+        <!--是否渐变使用第二个贴图-->
+        <!--Whether to use the second map for gradient-->
+        <If_UseSecondTexture>False</If_UseSecondTexture>
+        <!--装饰物的图片路径（Second指的是扇叶起飞渐变后的图片）-->
+        <!--The Texture path of the decoration (Second Texture to the image after the fan leaves take off and gradient)-->
+        <Draw_Decoration_TexturePath>Things/Building/Security/TurretHeavy_Base</Draw_Decoration_TexturePath>
+        <!--<Draw_Decoration_TexturePath_Second>Things/Building/Security/TurretHeavy_Base</Draw_Decoration_TexturePath_Second>-->
+        <!--装饰物的大小+透明度-->
+        <!--Scale of Decoration + Transparent of Decoration-->
+        <Draw_Decoration_Scale>1.5</Draw_Decoration_Scale>
+        <Draw_Decoration_Transparency>1</Draw_Decoration_Transparency>
+        <!--装饰物的图层+额外图层数值调整-->
+        <!--Altitu of Decoration + Extra AltitudeLayer Num of Decoration-->
+        <Draw_Decoration_BaseAltitude>Building</Draw_Decoration_BaseAltitude>
+        <Draw_Decoration_ExtraAltitudeLayerNum>-1</Draw_Decoration_ExtraAltitudeLayerNum>
+        <!--偏移中心点的长度跟角度（用来计算位置）-->
+        <!--Angle and length from center（To get Position）-->
+        <Draw_Decoration_Range>0</Draw_Decoration_Range>
+        <Draw_Decoration_Angle>0</Draw_Decoration_Angle>
+        <!--是否跟随机体角度旋转-->
+        <!--Does it rotate according to the angle of the Aerocraft-->
+        <If_FallowBaseAngle>False</If_FallowBaseAngle>
+        <!--顺时针或者逆时针旋转（True为顺时针）-->
+        <!--Clockwise or counterclockwise rotation (True is clockwise)-->
+        <If_ClockwiseOrCounterclockwise>False</If_ClockwiseOrCounterclockwise>
+        <!--基础旋转方向+最大转速-->
+        <!--Basic rotation direction+maximum Rotation speed-->
+        <Draw_Decoration_BaseRotate>0</Draw_Decoration_BaseRotate>
+        <Draw_Decoration_RotateSpeedPerTick_Max>0</Draw_Decoration_RotateSpeedPerTick_Max>
+        <!--是否渲染阴影-->
+        <!--Whether to draw shadows-->
+        <If_DrawShadow>false</If_DrawShadow>
+        <!--阴影贴图路径+渐变后图片路径-->
+        <!--Texture path of shadow + Second Texture path of shadow-->
+        <Draw_Shadow_TexturePath>AerocraftFramework/Building/BuildingBase</Draw_Shadow_TexturePath>
+        <!--<Draw_Shadow_TexturePath_Second>AerocraftFramework/Building/BuildingBase</Draw_Shadow_TexturePath_Second>-->
+        <!--阴影大小与长度乘数（用来控制装饰物阴影的相对大小与位置）数值 = 本体阴影 / 本体大小 （如：0.75 / 1 = 0.75）-->
+        <!--Shadow Size and range Multiplier (used to control the relative size and position of decorative shadows) Value=Body Shadow/Body Size (e.g. 0.75/1=0.75)-->
+        <Draw_Shadow_ScaleAndRangeFactor>0.75</Draw_Shadow_ScaleAndRangeFactor>
+        <!--阴影的透明度+阴影的图层高度-->
+        <!--Transparent of shadow + Extra AltitudeLayer Num of shadow-->
+        <Draw_Shadow_Transparency>1</Draw_Shadow_Transparency>
+        <Draw_Shadow_ExtraAltitudeLayerNum>-0.5</Draw_Shadow_ExtraAltitudeLayerNum>
+      </li>
+      <!--装饰物·扇叶-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_BaseDraw_DecorationAndShadow">
+        <!--装饰物的路径+大小+透明度-->
+        <If_UseSecondTexture>true</If_UseSecondTexture>
+        <Draw_Decoration_TexturePath>AerocraftFramework/RotorCraft_SinglePropeller/Propeller</Draw_Decoration_TexturePath>
+        <Draw_Decoration_TexturePath_Second>AerocraftFramework/RotorCraft_SinglePropeller/Propeller_Second</Draw_Decoration_TexturePath_Second>
+        <Draw_Decoration_Scale>1</Draw_Decoration_Scale>
+        <Draw_Decoration_Transparency>1</Draw_Decoration_Transparency>
+        <!--本体的图层+额外图层数值调整-->
+        <Draw_Decoration_BaseAltitude>WorldClipper</Draw_Decoration_BaseAltitude>
+        <Draw_Decoration_ExtraAltitudeLayerNum>0.6</Draw_Decoration_ExtraAltitudeLayerNum>
+        <!--偏移中心点的长度跟角度（用来计算位置）-->
+        <Draw_Decoration_Range>0</Draw_Decoration_Range>
+        <Draw_Decoration_Angle>0</Draw_Decoration_Angle>
+        <!--基础旋转方向+转速-->
+        <Draw_Decoration_BaseRotate>0</Draw_Decoration_BaseRotate>
+        <Draw_Decoration_RotateSpeedPerTick_Max>19</Draw_Decoration_RotateSpeedPerTick_Max>
+        <!--是否渲染阴影-->
+        <If_DrawShadow>true</If_DrawShadow>
+        <If_FallowBaseAngle>false</If_FallowBaseAngle>
+        <Draw_Shadow_TexturePath>AerocraftFramework/RotorCraft_SinglePropeller/Propeller</Draw_Shadow_TexturePath>
+        <Draw_Shadow_TexturePath_Second>AerocraftFramework/RotorCraft_SinglePropeller/Propeller_Second</Draw_Shadow_TexturePath_Second>
+        <Draw_Shadow_ScaleAndRangeFactor>0.75</Draw_Shadow_ScaleAndRangeFactor>
+        <Draw_Shadow_Transparency>0.5</Draw_Shadow_Transparency>
+        <Draw_Shadow_ExtraAltitudeLayerNum>-0.4</Draw_Shadow_ExtraAltitudeLayerNum>
+      </li>
+      <!--生成额外武器-->
+      <!--Spawn extra weapon (The instruction manual is here)-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_GetExtraWeapon">
+        <!--武器的Def+偏移长度+角度-->
+        <!--Def of weapon + Rang + Angle-->
+        <ExtraWeaponDef>MYDE_AF_TestAerocraft_ExtraWeapon</ExtraWeaponDef>
+        <ExtraWeapon_Range>1</ExtraWeapon_Range>
+        <ExtraWeapon_Angle>0</ExtraWeapon_Angle>
+      </li>
+      <li Class="MYDE_AerocraftFramework.CompProperties_GetExtraWeapon">
+        <!--武器的Def+偏移长度+角度-->
+        <ExtraWeaponDef>MYDE_AF_TestAerocraft_ExtraWeapon</ExtraWeaponDef>
+        <ExtraWeapon_Range>1</ExtraWeapon_Range>
+        <ExtraWeapon_Angle>90</ExtraWeapon_Angle>
+      </li>
+      <li Class="MYDE_AerocraftFramework.CompProperties_GetExtraWeapon">
+        <!--武器的Def+偏移长度+角度-->
+        <ExtraWeaponDef>MYDE_AF_TestAerocraft_ExtraWeapon</ExtraWeaponDef>
+        <ExtraWeapon_Range>1</ExtraWeapon_Range>
+        <ExtraWeapon_Angle>180</ExtraWeapon_Angle>
+      </li>
+      <li Class="MYDE_AerocraftFramework.CompProperties_GetExtraWeapon">
+        <!--武器的Def+偏移长度+角度-->
+        <ExtraWeaponDef>MYDE_AF_TestAerocraft_ExtraWeapon</ExtraWeaponDef>
+        <ExtraWeapon_Range>1</ExtraWeapon_Range>
+        <ExtraWeapon_Angle>270</ExtraWeapon_Angle>
+      </li>
+      <!--载人-->
+      <!--Carry pawn-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_CarryPawn">
+        <!--是否需要驾驶员（如果为True，则没有殖民者在飞行器内将无法升空）-->
+        <!--Do you need a pilot (if true, without colonizers inside the Aerocraft, it will not be possible to take off)-->
+        <If_NeedPawnToControl>True</If_NeedPawnToControl>
+        <!--驾驶飞行器所需要的人数-->
+        <!--The number of Pawns required to fly the Aerocraft-->
+        <NeedPawnToControl_Number>2</NeedPawnToControl_Number>
+        <!--已经废弃的字段-->
+        <!--Obsolete Fields-->
+        <If_DraftedWhenDrop>False</If_DraftedWhenDrop>
+        <!--最大载人量-->
+        <!--Maximum passenger capacity-->
+        <CarryPawnNumMax>3</CarryPawnNumMax>
+        <!--是否将当前武器替换为被载人的武器-->
+        <!--Wether to replace current weapon when Carry pawn-->
+        <If_ChangeWeaponByPawnWeaponWhenCarry>True</If_ChangeWeaponByPawnWeaponWhenCarry>
+        <!--是否显示快速搭载图标（如果为False，则不显示快速搭载按钮）-->
+        <!--Is the fast loading gizmos displayed (if false, the fast loading button will not be displayed)-->
+        <If_ShowFastLordGizmos>True</If_ShowFastLordGizmos>
+        <!--载人的文字+图标路径-->
+        <!--Label and Description of fast loading + Texture path of fast loading-->
+        <Gizmos_CarryPawn_Label>Fast loading</Gizmos_CarryPawn_Label>
+        <Gizmos_CarryPawn_Description>Fast loading</Gizmos_CarryPawn_Description>
+        <Gizmos_CarryPawn_IconPath>AerocraftFramework/Icon/True</Gizmos_CarryPawn_IconPath>
+        <!--快速搭载的最大载人范围-->
+        <!--Maximum load range of fast loading-->
+        <CarryPawn_MaxRange>2</CarryPawn_MaxRange>
+      </li>
+      <!--替换武器-->
+      <!--Replace weapon-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_ReplaceCurrentWeapon">
+        <!--是否显示替换武器的图标-->
+        <!--Is the icon for replacing weapons displayed-->
+        <If_CanShowGizmosToReplace>True</If_CanShowGizmosToReplace>
+      </li>
+      <!--跨地图（第一个为原版的装载功能）-->
+      <!--Cross Map (The first is the Core comp)-->
+      <li Class="CompProperties_Transporter">
+        <restEffectiveness>0.8</restEffectiveness>
+        <max1PerGroup>true</max1PerGroup>
+        <massCapacity>15000</massCapacity>
+      </li>
+      <li Class="MYDE_AerocraftFramework.CompProperties_CanCrossMap">
+        <!--本地图离开的Def+大世界的Def-->
+        <!--Def of LeavingThing + Def of WorldObject-->
+        <LeavingThingDef>MYDE_AF_Skyfalller_TestAerocraft_CrossMapThing</LeavingThingDef>
+        <WorldObjectDef>MYDE_AF_WorldObject_TestAerocraft_CrossMapThing</WorldObjectDef>
+        <!--大世界的Def的移动速度-->
+        <!--Move speed of WorldObject-->
+        <TravelSpeed>0.00025</TravelSpeed>
+        <!--燃料消耗乘数，10是每格10消耗，算上来回需要20燃料每格，原版空投舱近似于每格2燃料消耗，来回4燃料-->
+        <!--The fuel consumption multiplier is 10 for each grid, including the need for 20 fuel per grid for round-trip operations. The original airdrop module approximates 2 fuel consumption per grid and 4 fuel consumption for round-trip operations-->
+        <FuelConsumeBase>10</FuelConsumeBase>
+        <!--跨地图按钮的文字+贴图路径-->
+        <!--Label and Description of cross map-->
+        <CrossMap_Label>Cross map</CrossMap_Label>
+        <CrossMap_Description>Cross map</CrossMap_Description>
+        <CrossMap_IconPath>AerocraftFramework/Icon/CrossMap</CrossMap_IconPath>
+        <!--世界单位默认填充燃料所需要的燃料的DefName-->
+        <!--DefName of the fuel required for default fuel filling in WorldObject-->
+        <DefaultThing_ToRefuel>Chemfuel</DefaultThing_ToRefuel>
+      </li>
+      <!--装载并发射迫击炮-->
+      <!--Load and Launch Shell-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_CanLoadShell">
+        <!--最大载弹量-->
+        <!--Maximum payload-->
+        <LoadShell_Max>20</LoadShell_Max>
+        <!--射程+偏移范围-->
+        <!--Range + forceRadius -->
+        <LaunchShell_Range>30</LaunchShell_Range>
+        <LaunchShell_ForceRadius>5</LaunchShell_ForceRadius>
+        <!--单次发射消耗充能+总充能-->
+        <!--Consume Tick when Launch + Max charge Tick-->
+        <LaunchShell_ConsumeTickPerLaunch>150</LaunchShell_ConsumeTickPerLaunch>
+        <LaunchShell_ReloadTickMax>300</LaunchShell_ReloadTickMax>
+        <!--发射炮弹的文字+图标+冷却中的贴图路径-->
+        <!--Label and Description of Launch Shell + TexturePath of ColdDown-->
+        <LaunchShell_Label>Launch</LaunchShell_Label>
+        <LaunchShell_Description>Launch</LaunchShell_Description>
+        <LaunchShell_False_IconPath>AerocraftFramework/Nothing/Nothing</LaunchShell_False_IconPath>
+        <!--投弹的文字-->
+        <!--Label and description of Drop Shell-->
+        <DropShell_Label>Drop Shell</DropShell_Label>
+        <DropShell_Description>Drop Shell</DropShell_Description>
+      </li>
+      <!--特效生成-->
+      <!--Spawn Fleck-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_SpawnFleck">
+        <!--这个是是否仅在静止时播放特效-->
+        <!--Wether to Spawn Fleck when static-->
+        <If_SpawnEffectOrFleckOnlyStatic>True</If_SpawnEffectOrFleckOnlyStatic>
+        <!--生成的特效-->
+        <!--Def of Fleck-->
+        <FleckDef>DustPuff</FleckDef>
+        <!--这个是播放特效的间隔-->
+        <!--Tick of Spawn Fleck-->
+        <Fleck_MakeFleckTickMax>10</Fleck_MakeFleckTickMax>
+        <!--这个是特效是否可被增加-->
+        <!--Wether to add Number of Fleck-->
+        <If_Fleck_Addable>True</If_Fleck_Addable>
+        <!--这个是每隔多少Tick加一个播放特效次数-->
+        <!--Tick of add Number of Fleck-->
+        <Fleck_MakeFleck_AddNumTickMax>60</Fleck_MakeFleck_AddNumTickMax>
+        <!--这个是起始播放多少次特效+最大播放多少次特效-->
+        <!--Number of Fleck when Begin + Max Number of Fleck-->
+        <Fleck_MakeFleckNum_Origin>1</Fleck_MakeFleckNum_Origin>
+        <Fleck_MakeFleckNum_Max>60</Fleck_MakeFleckNum_Max>
+        <!--这个是特效位置调整-->
+        <!--Range and Angle of Fleck spawn Position-->
+        <Fleck_Range_ToSetPosition>1</Fleck_Range_ToSetPosition>
+        <Fleck_Angle_ToSetPosition>90</Fleck_Angle_ToSetPosition>
+        <!--这个是是否跟随飞行角度·用来制作尾焰-->
+        <!--Wether to Follow Aerocraft angle of fly（used to make Tail flame）-->
+        <Fleck_If_FollowBaseThingAngle>True</Fleck_If_FollowBaseThingAngle>
+        <!--这个是特效贴图旋转角度-->
+        <!--Rotation of Texture-->
+        <Fleck_Rotation>-180~180</Fleck_Rotation>
+        <!--这个是特效飞行方向-->
+        <!--Move angle of fleck-->
+        <Fleck_Angle>-10~10</Fleck_Angle>
+        <!--这个是特效大小-->
+        <!--Scale of fleck-->
+        <Fleck_Scale>1~2</Fleck_Scale>
+        <!--这个是特效飞行速度-->
+        <!--Move speed of fleck-->
+        <Fleck_Speed>5~7</Fleck_Speed>
+      </li>
+      <!--自动寻敌-->
+      <!--Enemy search-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_AutoFindTarget">
+        <!--这个是默认寻找敌人-->
+        <!--Wether to Set Default of Enemy search-->
+        <Default_FindTargetSet>True</Default_FindTargetSet>
+        <!--寻找目标的开关文字-->
+        <!--Label and description of Enemy search-->
+        <FindTarget_Icon_On_Label>自动寻敌：开</FindTarget_Icon_On_Label>
+        <FindTarget_Icon_Off_Label>自动寻敌：关</FindTarget_Icon_Off_Label>
+        <FindTarget_Icon_Description>自动寻敌</FindTarget_Icon_Description>
+        <!--自动寻找敌人的贴图路径-->
+        <!--Texture path of Enemy search-->
+        <FindTarget_Icon_On_IconPath>AerocraftFramework/Icon/Hover</FindTarget_Icon_On_IconPath>
+        <FindTarget_Icon_Off_IconPath>AerocraftFramework/Icon/False</FindTarget_Icon_Off_IconPath>
+        <!--寻找目标的间隔-->
+        <!--Tick between Enemy search-->
+        <FindTargetTickMax>1200</FindTargetTickMax>
+      </li>
+      <!--原版护盾+显示护盾条（Gizmos）-->
+      <!--Shieldcomp of Core + wether to show Gizmos-->
+      <li Class="CompProperties_ProjectileInterceptor">
+        <radius>6</radius>
+        <interceptGroundProjectiles>true</interceptGroundProjectiles>
+        <color>(0.4, 0.4, 0.4)</color>
+        <activeSound>Broadshield_Ambience</activeSound>
+        <hitPoints>1000</hitPoints>
+        <hitPointsRestoreInstantlyAfterCharge>true</hitPointsRestoreInstantlyAfterCharge>
+        <chargeDurationTicks>3600</chargeDurationTicks>
+        <interceptNonHostileProjectiles>true</interceptNonHostileProjectiles>
+        <interceptOutgoingProjectiles>false</interceptOutgoingProjectiles>
+        <idlePulseSpeed>3</idlePulseSpeed>
+        <minIdleAlpha>0.05</minIdleAlpha>
+        <disarmedByEmpForTicks>600</disarmedByEmpForTicks>
+        <drawWithNoSelection>True</drawWithNoSelection>
+      </li>
+      <li Class="MYDE_AerocraftFramework.CompProperties_ShowBuildingShieldGizmos"></li>
+      <!--生成光源（或者其他东西）-->
+      <!--Spawn light （of something）-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_SpawnLight">
+        <!--生成光源的Def-->
+        <!--Def of spawn Thing-->
+        <SpawnLightDef>MYDE_AF_TestAerocraft_Light</SpawnLightDef>
+        <!--生成光源的间隔（最好不要太长）-->
+        <!--Tick of Spawn Thing(It's best not to be too long)-->
+        <SpawnLightTickMax>10</SpawnLightTickMax>
+      </li>
+      <!--手动发射子弹-->
+      <!--Launch Something manually-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_ShootSomethingManual">
+        <!--发射子弹的Def-->
+        <!--Def of Projectile-->
+        <ShootSomethingDef>Bullet_Shell_Firefoam</ShootSomethingDef>
+        <!--文字+图标路径-->
+        <!--Label and description of Launch Something manually + Texture path of Launch Something manually-->
+        <ShootSomething_Label>发射灭火弹</ShootSomething_Label>
+        <ShootSomething_Description>发射灭火弹</ShootSomething_Description>
+        <ShootSomething_True_IconPath>AerocraftFramework/Icon/True</ShootSomething_True_IconPath>
+        <ShootSomething_False_IconPath>AerocraftFramework/Nothing/Nothing</ShootSomething_False_IconPath>
+        <!--射程+充能-->
+        <!--Range and CD-->
+        <ShootSomething_Range>30</ShootSomething_Range>
+        <ShootSomething_ReloadTickMax>600</ShootSomething_ReloadTickMax>
+      </li>
+      <!--音效生成-->
+      <!--Spawn Sounds-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_SpawnSound">
+        <!--音频def-->
+        <!--Def of Sound-->
+        <SoundDef>MYDE_AF_Sound_RotorCraft_FourPropeller</SoundDef>
+        <!--两者组合成为音频播放间隔：（刚起飞时）Max-Add*0（20-0） （在飞行时）Max - Add（20-10）-->
+        <!--The combination of the two forms the sound playback interval: (at takeoff) Max - Add * 0 = (20-0) (during flight) Max - Add * 1 = (20-10)-->
+        <Sound_MakeSoundkTick_Add>10</Sound_MakeSoundkTick_Add>
+        <Sound_MakeSoundkTick_Max>20</Sound_MakeSoundkTick_Max>
+      </li>
+    </comps>
+  </ThingDef>
+  <!--额外武器（是建筑，不是拿在手里的武器）-->
+  <!--ExtraWeapon（is Building no Equipment）-->
+  <ThingDef ParentName="MYDE_AerocraftFramework_XmlParent">
+    <defName>MYDE_AF_TestAerocraft_ExtraWeapon</defName>
+    <label>额外武器·ExtraWeapon</label>
+    <description>额外武器·ExtraWeapon</description>
+    <thingClass>MYDE_AerocraftFramework.Building_Aerocraft_AsWeapon</thingClass>
+    <uiIconPath>Things/Item/Equipment/WeaponRanged/Minigun</uiIconPath>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+      <Mass>5</Mass>
+      <Beauty>5</Beauty>
+      <!--这个是精准度-->
+      <ShootingAccuracyTurret>0.9</ShootingAccuracyTurret>
+    </statBases>
+    <size>(1,1)</size>
+    <comps>
+      <!--本体的渲染+阴影-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_Base_Thing">
+        <!--是否渲染-->
+        <If_Draw_Base>False</If_Draw_Base>
+        <!--飞行的大小变化-->
+        <Draw_ScaleIncreaseFactor_WhenFlying>0.5</Draw_ScaleIncreaseFactor_WhenFlying>
+        <!--是否制作阴影+阴影最大最下长度+阴影角度-->
+        <If_NeedDrawAllShadow>True</If_NeedDrawAllShadow>
+      </li>
+      <!--主武器渲染+阴影-->
+      <li Class="MYDE_AerocraftFramework.CompProperties_Base_Weapon">
+        <!--枪械-->
+        <WeaponDef>Gun_Minigun</WeaponDef>
+        <!--<WeaponDef>Gun_HeavyTurret</WeaponDef>-->
+        <!--是否渲染-->
+        <If_Draw_Gun>True</If_Draw_Gun>
+        <!--枪的图层高度-->
+        <Draw_Gun_Scale>1</Draw_Gun_Scale>
+        <Draw_Gun_ExtraAltitudeLayerNum>0.3</Draw_Gun_ExtraAltitudeLayerNum>
+        <!--是否制作枪械阴影+大小+图层+透明度-->
+        <If_DrawShadow_Gun>true</If_DrawShadow_Gun>
+        <Draw_Shadow_Gun_Scale>1.5</Draw_Shadow_Gun_Scale>
+        <Draw_Shadow_Gun_ExtraAltitudeLayerNum>-0.6</Draw_Shadow_Gun_ExtraAltitudeLayerNum>
+        <Draw_Shadow_Gun_Transparency>0.5</Draw_Shadow_Gun_Transparency>
+      </li>
+    </comps>
+    <building>
+      <deconstructible>false</deconstructible>
+    </building>
+  </ThingDef>
+  <!--跨地图-->
+  <!--ThingDef of cross map-->
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>MYDE_AF_Skyfalller_TestAerocraft_CrossMapThing</defName>
+    <label>Leave</label>
+    <thingClass>MYDE_AerocraftFramework.Skyfaller_Aerocraft_Leaving</thingClass>
+    <altitudeLayer>Skyfaller</altitudeLayer>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <reversed>true</reversed>
+      <shadow>Things/Skyfaller/SkyfallerShadowDropPod</shadow>
+      <shadowSize>(6, 6)</shadowSize>
+      <anticipationSound>DropPod_Leaving</anticipationSound>
+      <anticipationSoundTicks>-10</anticipationSoundTicks>
+      <ticksToImpactRange>
+        <min>-40</min>
+        <max>-15</max>
+      </ticksToImpactRange>
+    </skyfaller>
+    <graphicData>
+      <texPath>AerocraftFramework/RotorCraft_SinglePropeller/Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutFlying</shaderType>
+      <drawSize>3</drawSize>
+    </graphicData>
+  </ThingDef>
+  <WorldObjectDef>
+    <defName>MYDE_AF_WorldObject_TestAerocraft_CrossMapThing</defName>
+    <label>测试机·TestAerocraft</label>
+    <description>测试机·TestAerocraft</description>
+    <worldObjectClass>MYDE_AerocraftFramework.WorldObject_CrossMapThing_Flying</worldObjectClass>
+    <texture>AerocraftFramework/RotorCraft_SinglePropeller/UI</texture>
+    <expandingIconTexture>AerocraftFramework/RotorCraft_SinglePropeller/UI</expandingIconTexture>
+    <useDynamicDrawer>true</useDynamicDrawer>
+    <expandingIcon>true</expandingIcon>
+    <expandingIconPriority>60</expandingIconPriority>
+    <rotateGraphicWhenTraveling>true</rotateGraphicWhenTraveling>
+    <expandMore>true</expandMore>
+    <allowCaravanIncidentsWhichGenerateMap>true</allowCaravanIncidentsWhichGenerateMap>
+  </WorldObjectDef>
+  <!--光源-->
+  <!--Light-->
+  <ThingDef ParentName="OrbitalStrikeBase">
+    <defName>MYDE_AF_TestAerocraft_Light</defName>
+    <label>Light</label>
+    <thingClass>ThingWithComps</thingClass>
+    <graphicData>
+      <texPath>AerocraftFramework/Nothing/Nothing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>10</glowRadius>
+        <glowColor>(217,217,208)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

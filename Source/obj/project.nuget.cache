@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "6ydlU0qaB98=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\human\\Documents\\GitHub\\Helodrace-LobosArsenal\\Source\\Helodrace.LobosArsenal.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\human\\.nuget\\packages\\krafs.rimworld.ref\\1.6.4850\\krafs.rimworld.ref.1.6.4850.nupkg.sha512",
+    "C:\\Users\\human\\.nuget\\packages\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "C:\\Users\\human\\.nuget\\packages\\microsoft.netframework.referenceassemblies.net48\\1.0.3\\microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

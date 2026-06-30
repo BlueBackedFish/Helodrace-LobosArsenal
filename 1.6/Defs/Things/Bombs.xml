@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="ShellBase">
+    <defName>LA_Bomb_MkI230lb_HE</defName>
+    <label>Mk I 230 lb HE bomb</label>
+    <description>A compact high-explosive aerial bomb for early fixed-wing strike craft.</description>
+    <graphicData>
+      <texPath>Things/GreatWar/Ammo/HDA_230MKIHD</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <MarketValue>90</MarketValue>
+      <Mass>104</Mass>
+      <Flammability>0.6</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>5</explosiveRadius>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <damageAmountBase>120</damageAmountBase>
+        <destroyThingOnExplosionSize>2</destroyThingOnExplosionSize>
+        <startWickHitPointsPercent>0.5</startWickHitPointsPercent>
+        <preExplosionSpawnSingleThingDef>Filth_BlastMark</preExplosionSpawnSingleThingDef>
+        <wickTicks>120~180</wickTicks>
+      </li>
+    </comps>
+    <projectileWhenLoaded>LA_Projectile_Bomb_MkI230lb_HE</projectileWhenLoaded>
+    <researchPrerequisites>
+      <li>LA_DH4LightBomber</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>LA_Projectile_Bomb_MkI230lb_HE</defName>
+    <label>Mk I 230 lb HE bomb</label>
+    <graphicData>
+      <texPath>Things/GreatWar/Ammo/HDA_230MKIHD</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>120</damageAmountBase>
+      <explosionRadius>5</explosionRadius>
+      <speed>41</speed>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+      <preExplosionSpawnSingleThingDef>Filth_BlastMark</preExplosionSpawnSingleThingDef>
+    </projectile>
+  </ThingDef>
+</Defs>

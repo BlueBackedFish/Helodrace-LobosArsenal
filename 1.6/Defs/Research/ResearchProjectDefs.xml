@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ResearchProjectDef>
+    <defName>LA_DH4LightBomber</defName>
+    <label>DH-4 light bomber</label>
+    <description>Develop the DH-4 aerocraft and its Mk I 230 lb aerial bomb loadout for early tactical bombing operations.</description>
+    <baseCost>1200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HelodBasicEngine</li>
+      <li>HelodHighExplosive</li>
+    </prerequisites>
+    <tab>LobosArsenalTechTab</tab>
+    <researchViewX>0</researchViewX>
+    <researchViewY>0</researchViewY>
+  </ResearchProjectDef>
+</Defs>
